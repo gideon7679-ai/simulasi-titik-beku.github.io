@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi Titik Beku Larutan - Kegiatan 1.3</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f4f8; color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #1e3a8a; margin-bottom: 5px; }
+        p.subtitle { text-align: center; color: #64748b; margin-top: 0; }
+        .lab-area { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-around; align-items: center; margin: 25px 0; padding: 20px; background: #e0f2fe; border-radius: 10px; }
+        .beaker { width: 220px; height: 240px; border: 4px solid #38bdf8; border-top: none; border-radius: 0 0 20px 20px; background: rgba(255,255,255,0.6); position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 10px; }
+        .ice-bath { width: 100%; height: 65%; background: linear-gradient(to top, #bae6fd, #e0f2fe); border-radius: 0 0 15px 15px; display: flex; justify-content: center; align-items: flex-end; font-size: 12px; color: #0369a1; font-weight: bold; padding-bottom: 8px; }
+        .test-tube { width: 45px; height: 150px; border: 3px solid #94a3b8; border-top: none; border-radius: 0 0 20px 20px; background: #fff; position: absolute; bottom: 35px; overflow: hidden; display: flex; align-items: flex-end; }
+        .liquid { width: 100%; height: 60%; background: #3b82f6; transition: background-color 0.5s; }
+        .frozen { background: #a5f3fc !important; border-top: 2px dashed #0284c7; }
+        .thermometer-box { text-align: center; background: #fff; padding: 15px 25px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+        .temp-display { font-size: 36px; font-weight: bold; color: #dc2626; margin: 10px 0; }
+        .status-badge { display: inline-block; padding: 5px 12px; border-radius: 20px; font-size: 14px; font-weight: bold; background: #fef08a; color: #854d0e; }
+        .controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 25px; }
+        button { padding: 10px 16px; border: none; border-radius: 6px; background: #2563eb; color: white; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        button:hover { background: #1d4ed8; }
+        button:disabled { background: #94a3b8; cursor: not-allowed; }
+        button.reset-btn { background: #64748b; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #cbd5e1; padding: 10px; text-align: center; }
+        th { background-color: #1e3a8a; color: white; }
+        tr:nth-child(even) { background-color: #f8fafc; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Simulasi Titik Beku Larutan</h1>
+    <p class="subtitle">Kegiatan 1.3 - Penurunan Titik Beku Larutan Elektrolit & Nonelektrolit</p>
+
+    <div class="controls">
+        <button onclick="mulaiUji('Air murni', 0, 0, 'row-0')">1. Uji Air Murni (0 m)</button>
+        <button onclick="mulaiUji('Urea 1 m', 1, -1.86, 'row-1')">2. Uji Urea (1 m)</button>
+        <button onclick="mulaiUji('Urea 2 m', 2, -3.72, 'row-2')">3. Uji Urea (2 m)</button>
+        <button onclick="mulaiUji('NaCl 1 m', 1, -3.72, 'row-3')">4. Uji NaCl (1 m)</button>
+        <button onclick="mulaiUji('NaCl 2 m', 2, -7.44, 'row-4')">5. Uji NaCl (2 m)</button>
+        <button class="reset-btn" onclick="resetTabel()">Reset Data</button>
+    </div>
+
+    <div class="lab-area">
+        <div class="beaker">
+            <div class="test-tube">
+                <div id="liquid" class="liquid"></div>
+            </div>
+            <div class="ice-bath">Es Batu + Garam Kasar</div>
+        </div>
+
+        <div class="thermometer-box">
+            <div>Larutan Aktif: <strong id="active-sol">-</strong></div>
+            <div class="temp-display"><span id="temp-val">25.0</span> °C</div>
+            <div id="status" class="status-badge">Pilih larutan di atas</div>
+        </div>
+    </div>
+
+    <h3>Tabel Pengamatan</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Larutan</th>
+                <th>Konsentrasi</th>
+                <th>Titik Beku (°C)</th>
+                <th>Penurunan Titik Beku ΔTf (°C)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr id="row-0"><td>Air murni</td><td>0</td><td>-</td><td>-</td></tr>
+            <tr id="row-1"><td>Urea</td><td>1 m</td><td>-</td><td>-</td></tr>
+            <tr id="row-2"><td>Urea</td><td>2 m</td><td>-</td><td>-</td></tr>
+            <tr id="row-3"><td>NaCl</td><td>1 m</td><td>-</td><td>-</td></tr>
+            <tr id="row-4"><td>NaCl</td><td>2 m</td><td>-</td><td>-</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<script>
+    let intervalId = null;
+
+    function mulaiUji(nama, kons, titikBeku, rowId) {
+        clearInterval(intervalId);
+        const buttons = document.querySelectorAll('button:not(.reset-btn)');
+        buttons.forEach(b => b.disabled = true);
+
+        document.getElementById('active-sol').innerText = nama;
+        const liquid = document.getElementById('liquid');
+        const status = document.getElementById('status');
+        const tempDisplay = document.getElementById('temp-val');
+
+        liquid.classList.remove('frozen');
+        status.innerText = "Mendinginkan dalam es + garam...";
+        status.style.background = "#fef08a";
+        status.style.color = "#854d0e";
+
+        let suhuSekarang = 25.0;
+
+        intervalId = setInterval(() => {
+            suhuSekarang -= 0.8;
+            if (suhuSekarang <= titikBeku) {
+                suhuSekarang = titikBeku;
+                clearInterval(intervalId);
+                
+                liquid.classList.add('frozen');
+                status.innerText = "Membeku! Suhu dicatat.";
+                status.style.background = "#bbf7d0";
+                status.style.color = "#166534";
+
+                const row = document.getElementById(rowId);
+                row.cells[2].innerText = titikBeku.toFixed(2) + " °C";
+                row.cells[3].innerText = Math.abs(titikBeku).toFixed(2) + " °C";
+
+                buttons.forEach(b => b.disabled = false);
+            }
+            tempDisplay.innerText = suhuSekarang.toFixed(2);
+        }, 120);
+    }
+
+    function resetTabel() {
+        clearInterval(intervalId);
+        document.querySelectorAll('button').forEach(b => b.disabled = false);
+        document.getElementById('active-sol').innerText = "-";
+        document.getElementById('temp-val').innerText = "25.0";
+        document.getElementById('liquid').classList.remove('frozen');
+        document.getElementById('status').innerText = "Pilih larutan di atas";
+        
+        for (let i = 0; i <= 4; i++) {
+            const row = document.getElementById('row-' + i);
+            row.cells[2].innerText = "-";
+            row.cells[3].innerText = "-";
+        }
+    }
+</script>
+
+</body>
+</html>
